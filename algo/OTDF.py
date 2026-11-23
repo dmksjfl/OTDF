@@ -207,7 +207,7 @@ class Policy(nn.Module):
         mu, logstd = mu_logstd.chunk(2, dim=1)
         pred_action = torch.tanh(mu) * self.max_action
 
-        return torch.sum((pred_action - action)**2, dim=1)
+        return torch.sum((pred_action - action)**2, dim=1, keepdim=True)
 
 class DoubleQFunc(nn.Module):
     
